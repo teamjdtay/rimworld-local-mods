@@ -22,7 +22,6 @@ namespace LocalCSharpFixes
     //   static void  VAC.VAC_Settings.PlayEventNotificationWithVolumeByDef(SoundDef, string)
     //   static void  Xenomorphtype.XMTLifeStagePatches+Patch_LifeStageWorker_Notify_LifeStageStarted.Postfix(Pawn, LifeStageDef)
     //   static ?     Xenomorphtype.XMTUtility.Witness*(IntVec3 positionHeld, Map mapHeld, float, float, float, KnowledgeProfileDef)  [8-method family]
-    //   static float Vehicles.Patch_CaravanHandling.PawnMassUsageInVehicle(float massUsage, Pawn pawn)
     //   static ?     Xenomorphtype.XMTUtility.TrySpawnPawnFromTarget(Pawn, Thing)
     //   bool         CSL_Blackboard.ITab_CSL_BlackboardSchedule.IsTeachingDisabledForPawn(Pawn) and (Pawn, string&, bool)
     //   static bool  CSL_SchoolTable.ITab_CSL_SchoolTableSchedule.IsLearningDisabledForPawn(Pawn) and (Pawn, string&, bool)
@@ -167,18 +166,6 @@ namespace LocalCSharpFixes
         // nobody can witness; skip. Registered across the family by the mapHeld parameter.
         public static bool XMT_Witness_Prefix(Map mapHeld)
             => mapHeld != null;
-
-        // Vehicle Framework: PawnMassUsageInVehicle(massUsage, pawn) - a helper its transpiler
-        // splices into CollectionsMassCalculator.MassUsage - starts with pawn.InVehicle(), NREing
-        // when the form-caravan dialog's transferables hold a null pawn (seen: dialog open across
-        // an encounter-map transition; "Exception filling window for Dialog_FormCaravan"). A null
-        // pawn is in no vehicle: pass the mass through unchanged. Inlining note: safe to detour -
-        // Mono doesn't inline methods containing calls, and this one calls InVehicle().
-        public static bool VF_PawnMassUsage_Prefix(float massUsage, Pawn pawn, ref float __result)
-        {
-            if (pawn == null) { __result = massUsage; return false; }
-            return true;
-        }
 
         // XMT, third null-map path: LarvaRelease -> XMTUtility.TrySpawnPawnFromTarget hands
         // GenSpawn.Spawn a null map when the larva host is held in a container (same drop-pod

@@ -39,8 +39,6 @@ namespace LocalCSharpFixes
                                             "WitnessAcidHorror", "WitnessOvomorph", "WitnessOvomorphHorror", "WitnessPsychicHorror" })
                 TryPrefixAllOverloads(h, "Xenomorphtype.XMTUtility", witness,
                           nameof(ThirdPartyPatches.XMT_Witness_Prefix), requiredParam: "mapHeld");
-            TryPrefix(h, "Vehicles.Patch_CaravanHandling", "PawnMassUsageInVehicle",
-                      nameof(ThirdPartyPatches.VF_PawnMassUsage_Prefix));
             TryPrefixAllOverloads(h, "Xenomorphtype.XMTUtility", "TrySpawnPawnFromTarget",
                       nameof(ThirdPartyPatches.XMT_TrySpawnPawn_Prefix), requiredParam: null);
             TryPrefixAllOverloads(h, "CSL_Blackboard.ITab_CSL_BlackboardSchedule", "IsTeachingDisabledForPawn",
